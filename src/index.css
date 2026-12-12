@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@import "./styles/fonts.css";
+
+@theme {
+  --color-ink: #221f0e;
+
+  --color-paper: #f7f5ec;
+  --color-cream-50: #fdfcf6;
+  --color-cream-100: #f4f1e2;
+  --color-cream-200: #e9e4cc;
+  --color-cream-300: #dbd3ac;
+
+  --color-brass-200: #f0dfb6;
+  --color-brass-300: #e0c489;
+  --color-brass-400: #cda86a;
+  --color-brass-500: #b8914f;
+  --color-brass-600: #96713a;
+  --color-brass-700: #73552b;
+
+  --color-caramel-400: #c69456;
+  --color-caramel-500: #b07d44;
+  --color-caramel-600: #93622f;
+  --color-caramel-700: #744b22;
+
+  /* Hajiss brand olive / deep coffee-green */
+  --color-espresso-950: #141207;
+  --color-espresso-900: #22200e;
+  --color-espresso-850: #2a2712;
+  --color-espresso-800: #302e12;
+  --color-espresso-700: #45421f;
+  --color-espresso-600: #5c5830;
+  --color-espresso-500: #77724a;
+
+  --color-sage-50: #f4f6ec;
+  --color-sage-100: #e7ebd8;
+  --color-sage-200: #dbddcf;
+  --color-sage-300: #c3c9a9;
+  --color-sage-400: #a4ac82;
+  --color-sage-500: #858f63;
+  --color-sage-600: #6a744d;
+  --color-sage-700: #535b3e;
+
+  --font-display: "Almarai", Arial, Tahoma, sans-serif;
+  --font-body: "Almarai", Arial, Tahoma, sans-serif;
+  --font-ar: "Almarai", Tahoma, Arial, sans-serif;
+  --font-ar-display: "Almarai", Tahoma, Arial, sans-serif;
+
+  --shadow-luxe: 0 30px 80px -30px rgba(20, 18, 7, 0.55);
+  --shadow-card: 0 18px 45px -24px rgba(20, 18, 7, 0.45);
+  --shadow-brass: 0 14px 34px -12px rgba(184, 145, 79, 0.55);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-ink font-body antialiased;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    font-synthesis: none;
+  }
+
+  ::selection {
+    background: var(--color-brass-400);
+    color: var(--color-espresso-950);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #ece7d3;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c3bb8e;
+    border-radius: 999px;
+    border: 2px solid #ece7d3;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-brass-500);
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass-500);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Arabic typography */
+  [lang="ar"] body {
+    font-family: var(--font-ar);
+  }
+  [lang="ar"] .font-display,
+  [lang="ar"] .font-ar-display {
+    font-family: var(--font-ar-display);
+    letter-spacing: 0 !important;
+  }
+  [lang="ar"] .tracking-\[0\.4em\],
+  [lang="ar"] .tracking-\[0\.42em\],
+  [lang="ar"] .tracking-\[0\.38em\],
+  [lang="ar"] .tracking-\[0\.34em\],
+  [lang="ar"] .tracking-\[0\.3em\],
+  [lang="ar"] .tracking-\[0\.24em\],
+  [lang="ar"] .tracking-\[0\.22em\],
+  [lang="ar"] .tracking-\[0\.2em\],
+  [lang="ar"] .tracking-\[0\.18em\],
+  [lang="ar"] .tracking-\[0\.16em\],
+  [lang="ar"] .tracking-\[0\.14em\],
+  [lang="ar"] .tracking-\[0\.12em\] {
+    letter-spacing: 0.02em !important;
+  }
+
+  /* Directional icon mirrors for RTL */
+  [dir="rtl"] .lucide-arrow-right,
+  [dir="rtl"] .lucide-arrow-up-right {
+    transform: scaleX(-1);
+  }
+  [dir="rtl"] .lucide-arrow-left {
+    transform: scaleX(-1);
+  }
+}
+
+@layer utilities {
+  .font-ar {
+    font-family: var(--font-ar);
+  }
+  .font-ar-display {
+    font-family: var(--font-ar-display);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gold-text {
+    background: linear-gradient(105deg, #8a6428 0%, #ecd9a4 38%, #cda86a 62%, #8a6428 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .grain-layer {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 220px 220px;
+  }
+
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  }
+}
+
+/* ---------- Keyframe animations ---------- */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+.marquee-pause:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spin-slow 26s linear infinite;
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+.animate-float-y {
+  animation: float-y 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-spin-slow,
+  .animate-float-y {
+    animation: none !important;
+  }
+}
