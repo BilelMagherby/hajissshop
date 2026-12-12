@@ -944,5 +944,13 @@ export const MENU_ITEMS: MenuItem[] = [
 ];
 export const ITEM_MAP: Record<string, MenuItem> = Object.fromEntries(MENU_ITEMS.map((i) => [i.id, i]));
 export function getCategory(id: string): Category { return CATEGORIES.find((c) => c.id === id) ?? CATEGORIES[0]; }
+export function getFoodicsProductUrl(item: Pick<MenuItem, "id" | "category" | "name">): string {
+  const rawName = (item.name.ar || item.name.en).trim();
+  const slug = rawName
+    .replace(/[|&()–—/\\]+/g, " ")
+    .trim()
+    .replace(/\s+/g, "-");
+  return `https://hajiss.foodics.online/menu/-${item.category}/${item.id}-${encodeURIComponent(slug)}`;
+}
 export const DELIVERY_FEE = 18;
 export const FREE_DELIVERY_THRESHOLD = 150;

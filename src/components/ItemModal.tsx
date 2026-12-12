@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Minus, Plus, ShoppingBag, X } from "lucide-react";
-import { BRAND, getCategory } from "@/data/menu";
+import { BRAND, getCategory, getFoodicsProductUrl } from "@/data/menu";
 import { productVisual } from "@/data/cutouts";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
@@ -28,13 +28,13 @@ export default function ItemModal() {
   const name = item?.name[lang] ?? "";
 
   const addToTray = () => {
-    if (!item || item.inquiry) { window.open(BRAND.orderingUrl, "_blank", "noopener"); return; }
+    if (!item || item.inquiry) { window.open(item ? getFoodicsProductUrl(item) : BRAND.orderingUrl, "_blank", "noopener,noreferrer"); return; }
     add(item.id, qty);
     notify(t.row.added(name));
     closeItem();
   };
   const addAndView = () => {
-    if (!item || item.inquiry) { window.open(BRAND.orderingUrl, "_blank", "noopener"); return; }
+    if (!item || item.inquiry) { window.open(item ? getFoodicsProductUrl(item) : BRAND.orderingUrl, "_blank", "noopener,noreferrer"); return; }
     add(item.id, qty);
     closeItem();
     setCartOpen(true);

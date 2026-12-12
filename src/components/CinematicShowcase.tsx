@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { BRAND, ITEM_MAP } from "@/data/menu";
+import { BRAND, getFoodicsProductUrl, ITEM_MAP, type MenuItem } from "@/data/menu";
 import { FILM, FILM_STOPS, chapterAt, type FilmChapter } from "@/data/film";
 import { useI18n } from "@/i18n";
 import { useApp } from "@/store";
@@ -24,6 +24,10 @@ function usePortrait() {
   return portrait;
 }
 
+function openOnFoodics(item: MenuItem) {
+  window.open(getFoodicsProductUrl(item), "_blank", "noopener,noreferrer");
+}
+
 function ProductCaption({ progress, range, id, chapter, active }: {
   progress: MotionValue<number>;
   range: [number, number, number, number];
@@ -32,17 +36,17 @@ function ProductCaption({ progress, range, id, chapter, active }: {
   active: boolean;
 }) {
   const { lang, dir } = useI18n();
-  const { openItem } = useApp();
   const opacity = useTransform(progress, range, [0, 1, 1, 0]);
   const y = useTransform(progress, [range[0], range[1]], [12, 0]);
   const item = ITEM_MAP[id];
+  const productUrl = getFoodicsProductUrl(item);
   return (
     <motion.div className="film-caption" dir={dir} style={{ opacity, y, pointerEvents: active ? "auto" : "none" }} aria-hidden={!active}>
-      <button className="film-caption-title" onClick={() => openItem(item)} tabIndex={active ? 0 : -1}>{item.name[lang]}</button>
+      <a className="film-caption-title" href={productUrl} target="_blank" rel="noopener noreferrer" tabIndex={active ? 0 : -1}>{item.name[lang]}</a>
       <p>{descriptions[chapter][lang]}</p>
-      <button className="film-detail-link" onClick={() => openItem(item)} tabIndex={active ? 0 : -1}>
+      <a className="film-detail-link" href={productUrl} target="_blank" rel="noopener noreferrer" tabIndex={active ? 0 : -1}>
         {lang === "ar" ? "اكتشف المزيد" : "Discover more"}<span aria-hidden="true">↗</span>
-      </button>
+      </a>
     </motion.div>
   );
 }
@@ -61,7 +65,6 @@ function DrinkScene({ progress, kind, portrait, active, reduced }: {
   reduced: boolean;
 }) {
   const { lang } = useI18n();
-  const { openItem } = useApp();
   const latte = kind === "latte";
   const local = useTransform(progress, latte ? [0, 0.255] : [0.255, 0.54], [0, 1]);
   const opacity = useTransform(local, latte ? [0, 0.89, 1] : [0, 0.09, 0.89, 1], latte ? [1, 1, 0] : [0, 1, 1, 0]);
@@ -82,7 +85,7 @@ function DrinkScene({ progress, kind, portrait, active, reduced }: {
   const rimY = -h + 24;
   const pourStart = latte ? -floor - 20 : rimY - 112;
   const item = ITEM_MAP[latte ? "3198148" : "3198147"];
-  const select = () => openItem(item);
+  const select = () => openOnFoodics(item);
 
   return (
     <motion.g style={{ opacity, pointerEvents: active ? "auto" : "none" }} aria-hidden={!active}>
@@ -134,7 +137,6 @@ function DrinkScene({ progress, kind, portrait, active, reduced }: {
 
 function BrownieScene({ progress, portrait, active, reduced }: { progress: MotionValue<number>; portrait: boolean; active: boolean; reduced: boolean }) {
   const { lang } = useI18n();
-  const { openItem } = useApp();
   const local = useTransform(progress, [0.54, 0.865], [0, 1]);
   const opacity = useTransform(local, [0, 0.08, 0.91, 1], [0, 1, 1, 0]);
   const scale = useTransform(local, [0, 0.63, 0.78, 1], [1, 1, 1.12, 1.12]);
@@ -149,7 +151,7 @@ function BrownieScene({ progress, portrait, active, reduced }: { progress: Motio
   const item = ITEM_MAP["3198518"];
   const cx = portrait ? 300 : 655;
   const floor = portrait ? 650 : 718;
-  const select = () => openItem(item);
+  const select = () => openOnFoodics(item);
   return (
     <motion.g style={{ opacity, pointerEvents: active ? "auto" : "none" }} aria-hidden={!active}>
       <defs>
@@ -198,7 +200,6 @@ function BrownieScene({ progress, portrait, active, reduced }: { progress: Motio
 
 function RoastingScene({ progress, portrait, active, reduced }: { progress: MotionValue<number>; portrait: boolean; active: boolean; reduced: boolean }) {
   const { lang } = useI18n();
-  const { openItem } = useApp();
   const opacity = useTransform(progress, [0.865, 0.89], [0, 1]);
   const spread = useTransform(progress, [0.89, 0.96], [0, 1]);
   const leftX = useTransform(spread, value => -(portrait ? 137 : 205) * (reduced ? 1 : value));
@@ -218,7 +219,7 @@ function RoastingScene({ progress, portrait, active, reduced }: { progress: Moti
           const h = center ? (portrait ? 324 : 367) : (portrait ? 278 : 315);
           const w = h * bean.ratio;
           const item = ITEM_MAP[bean.id];
-          const select = () => openItem(item);
+          const select = () => openOnFoodics(item);
           return (
             <motion.g key={bean.id} style={{ x: center ? 0 : index === 0 ? leftX : rightX, rotate: center ? 0 : index === 0 ? leftRotate : rightRotate, opacity: center || reduced ? 1 : sideOpacity, transformOrigin: "0px 0px" }}>
               <g className="film-product-target" role="button" tabIndex={active ? 0 : -1} aria-label={item.name[lang]} onClick={select} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); select(); } }}>

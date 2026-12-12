@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, Plus } from "lucide-react";
-import { BRAND, type MenuItem } from "@/data/menu";
+import { getFoodicsProductUrl, type MenuItem } from "@/data/menu";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { productVisual } from "@/data/cutouts";
@@ -9,16 +9,21 @@ import { CategoryGlyph, TagBadge } from "./bits";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function MenuRow({ item, index = 0 }: { item: MenuItem; index?: number }) {
-  const { openItem, add, notify } = useApp();
+  const { add, notify } = useApp();
   const { lang, t } = useI18n();
   const name = item.name[lang];
   const secondary = item.name[lang === "ar" ? "en" : "ar"];
   const visual = productVisual(item.id, item.image);
+  const productUrl = getFoodicsProductUrl(item);
+
+  const openOnFoodics = () => {
+    window.open(productUrl, "_blank", "noopener,noreferrer");
+  };
 
   const quickAdd = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (item.inquiry) {
-      window.open(BRAND.orderingUrl, "_blank", "noopener");
+      openOnFoodics();
       return;
     }
     add(item.id, 1);
@@ -32,19 +37,15 @@ export default function MenuRow({ item, index = 0 }: { item: MenuItem; index?: n
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-30px" }}
       transition={{ duration: 0.6, delay: Math.min((index % 8) * 0.05, 0.28), ease: EASE }}
-      onClick={() => openItem(item)}
-      onKeyDown={(e) => {
-        if (e.target !== e.currentTarget) return;
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openItem(item);
-        }
-      }}
-      role="button"
-      tabIndex={0}
-      aria-label={`${name}, ${item.price} SAR`}
-      className="group relative flex cursor-pointer gap-3.5 rounded-[1.35rem] border border-transparent p-3 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-brass-400/35 hover:bg-white hover:shadow-card focus-visible:-translate-y-0.5 sm:gap-4 sm:p-4"
+      className="group relative flex cursor-pointer gap-3.5 rounded-[1.35rem] border border-transparent p-3 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-brass-400/35 hover:bg-white hover:shadow-card focus-within:-translate-y-0.5 sm:gap-4 sm:p-4"
     >
+      <a
+        href={productUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${name}, ${item.inquiry ? t.menu.priceOnRequest : `${item.price} SAR`}`}
+        className="absolute inset-0 z-10 rounded-[1.35rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass-500/70"
+      />
       {/* Floating product cutout on a soft cream tile */}
       <div className="relative h-[76px] w-[76px] shrink-0 overflow-hidden rounded-2xl bg-gradient-to-br from-cream-50 via-cream-100 to-cream-200/80 ring-1 ring-inset ring-brass-400/25 sm:h-[92px] sm:w-[92px]">
         {visual ? (
@@ -104,7 +105,7 @@ export default function MenuRow({ item, index = 0 }: { item: MenuItem; index?: n
             type="button"
             onClick={quickAdd}
             aria-label={item.inquiry ? t.menu.orderOnFoodics : t.row.add(name)}
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-espresso-900/15 bg-cream-50 text-espresso-900 transition-all duration-300 hover:border-espresso-900 hover:bg-espresso-900 hover:text-brass-300 hover:shadow-[0_10px_22px_-8px_rgba(20,18,7,0.8)] active:scale-90"
+            className="relative z-20 grid h-9 w-9 shrink-0 place-items-center rounded-full border border-espresso-900/15 bg-cream-50 text-espresso-900 transition-all duration-300 hover:border-espresso-900 hover:bg-espresso-900 hover:text-brass-300 hover:shadow-[0_10px_22px_-8px_rgba(20,18,7,0.8)] active:scale-90"
           >
             {item.inquiry ? <ArrowUpRight size={16} strokeWidth={2.6} /> : <Plus size={16} strokeWidth={2.6} />}
           </button>

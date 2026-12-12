@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check, MapPin, Minus, Phone, Plus, ShoppingBag, Trash2, Truck, User, X } from "lucide-react";
-import { DELIVERY_FEE, FREE_DELIVERY_THRESHOLD, ITEM_MAP } from "@/data/menu";
+import { DELIVERY_FEE, FREE_DELIVERY_THRESHOLD, getFoodicsProductUrl, ITEM_MAP } from "@/data/menu";
 import { productVisual } from "@/data/cutouts";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
@@ -115,7 +115,7 @@ export default function CartDrawer() {
                           <motion.li key={line.id} layout initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: 70, height: 0, marginBottom: 0 }}
                             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                             className="flex gap-3 overflow-hidden rounded-2xl border border-espresso-900/[0.08] bg-white p-3 shadow-[0_10px_30px_-22px_rgba(20,18,7,0.5)]">
-                            <div className="relative h-[74px] w-[74px] shrink-0 overflow-hidden rounded-xl bg-gradient-to-br from-cream-50 to-cream-200">
+                            <a href={getFoodicsProductUrl(item)} target="_blank" rel="noopener noreferrer" className="relative h-[74px] w-[74px] shrink-0 overflow-hidden rounded-xl bg-gradient-to-br from-cream-50 to-cream-200">
                               {visual ? (
                                 <img
                                   src={visual}
@@ -127,10 +127,10 @@ export default function CartDrawer() {
                               ) : (
                                 <span className="grid h-full w-full place-items-center"><CategoryGlyph id={item.category} className="h-7 w-7 text-caramel-600/30" /></span>
                               )}
-                            </div>
+                            </a>
                             <div className="flex min-w-0 flex-1 flex-col">
                               <div className="flex items-start justify-between gap-2">
-                                <h3 className="line-clamp-2 text-[13.5px] font-extrabold leading-snug text-espresso-950">{name}</h3>
+                                <a href={getFoodicsProductUrl(item)} target="_blank" rel="noopener noreferrer" className="line-clamp-2 text-[13.5px] font-extrabold leading-snug text-espresso-950 transition hover:text-caramel-600">{name}</a>
                                 <button type="button" onClick={() => remove(line.id)} aria-label={t.cart.remove(name)} className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-espresso-600/40 transition hover:bg-red-50 hover:text-red-600">
                                   <Trash2 size={14} />
                                 </button>
