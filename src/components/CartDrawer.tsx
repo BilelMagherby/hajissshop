@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Check, MapPin, Minus, Phone, Plus, ShoppingBag, Trash2, Truck, User, X } from "lucide-react";
-import { DELIVERY_FEE, FREE_DELIVERY_THRESHOLD, getFoodicsProductUrl, ITEM_MAP } from "@/data/menu";
+import { ArrowLeft, ArrowRight, Check, MapPin, Minus, Phone, Plus, ShoppingBag, Trash2, User, X } from "lucide-react";
+import { getFoodicsProductUrl, ITEM_MAP } from "@/data/menu";
 import { productVisual } from "@/data/cutouts";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
@@ -13,7 +13,7 @@ type OrderType = "delivery" | "pickup";
 const inputBase = "h-12 w-full rounded-2xl border bg-white pl-11 pr-4 text-sm font-semibold text-espresso-950 outline-none transition placeholder:font-medium placeholder:text-espresso-600/40 focus:shadow-[0_0_0_4px_rgba(205,168,106,0.18)]";
 
 export default function CartDrawer() {
-  const { cartOpen, setCartOpen, lines, setQty, remove, clear, subtotal, count } = useApp();
+  const { cartOpen, setCartOpen, lines, setQty, remove, clear, count } = useApp();
   const { lang, t } = useI18n();
   const [step, setStep] = useState<Step>("tray");
   const [orderType, setOrderType] = useState<OrderType>("delivery");
@@ -28,10 +28,6 @@ export default function CartDrawer() {
     if (!cartOpen) { const id = window.setTimeout(() => setStep("tray"), 480); return () => window.clearTimeout(id); }
   }, [cartOpen]);
 
-  const fee = orderType === "delivery" ? (subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE) : 0;
-  const total = subtotal + fee;
-  const remaining = Math.max(0, FREE_DELIVERY_THRESHOLD - subtotal);
-  const progress = Math.min(100, (subtotal / FREE_DELIVERY_THRESHOLD) * 100);
   const close = () => setCartOpen(false);
 
   const submitOrder = (e: FormEvent<HTMLFormElement>) => {
@@ -75,17 +71,6 @@ export default function CartDrawer() {
                   <X size={19} strokeWidth={2.3} />
                 </button>
               </div>
-              {step === "tray" && lines.length > 0 && (
-                <div className="relative mt-5">
-                  <p className="flex items-center gap-2 text-[11.5px] font-bold text-cream-200/85">
-                    <Truck size={15} className="shrink-0 text-brass-300" />
-                    {remaining > 0 ? t.cart.away(remaining) : <span className="text-brass-300">{t.cart.unlocked}</span>}
-                  </p>
-                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-cream-50/15">
-                    <motion.div className="h-full rounded-full bg-gradient-to-r from-brass-600 via-brass-400 to-brass-200" initial={false} animate={{ width: `${progress}%` }} transition={{ type: "spring", stiffness: 120, damping: 22 }} />
-                  </div>
-                </div>
-              )}
             </div>
 
             {/* TRAY */}
@@ -135,14 +120,12 @@ export default function CartDrawer() {
                                   <Trash2 size={14} />
                                 </button>
                               </div>
-                              <p className="text-[11px] font-bold text-espresso-600/55">{t.cart.each(item.price)}</p>
                               <div className="mt-auto flex items-center justify-between pt-2">
                                 <div className="flex items-center gap-0.5 rounded-full border border-espresso-900/12 bg-cream-50 p-0.5">
                                   <button type="button" onClick={() => setQty(line.id, line.qty - 1)} aria-label={t.cart.dec} className="grid h-7 w-7 place-items-center rounded-full text-espresso-900 transition hover:bg-white hover:shadow active:scale-90"><Minus size={13} strokeWidth={2.8} /></button>
                                   <span className="w-6 text-center text-[13px] font-extrabold text-espresso-950">{line.qty}</span>
                                   <button type="button" onClick={() => setQty(line.id, line.qty + 1)} aria-label={t.cart.inc} className="grid h-7 w-7 place-items-center rounded-full text-espresso-900 transition hover:bg-white hover:shadow active:scale-90"><Plus size={13} strokeWidth={2.8} /></button>
                                 </div>
-                                <p className="font-display text-[1.15rem] font-bold text-caramel-600">SAR {item.price * line.qty}</p>
                               </div>
                             </div>
                           </motion.li>
@@ -155,13 +138,8 @@ export default function CartDrawer() {
                   </button>
                 </div>
                 <div className="shrink-0 border-t border-espresso-900/10 bg-cream-50/95 px-6 py-5 backdrop-blur">
-                  <dl className="space-y-1.5 text-[13.5px] font-bold text-espresso-700/75">
-                    <div className="flex justify-between"><dt>{t.cart.subtotal}</dt><dd className="text-espresso-950">SAR {subtotal}</dd></div>
-                    <div className="flex justify-between"><dt>{orderType === "pickup" ? t.cart.pickup : t.cart.delivery}</dt><dd className={fee === 0 ? "font-extrabold text-sage-600" : "text-espresso-950"}>{fee === 0 ? t.cart.free : `SAR ${fee}`}</dd></div>
-                    <div className="flex justify-between border-t border-dashed border-espresso-900/15 pt-2.5 font-display text-xl font-bold text-espresso-950"><dt>{t.cart.total}</dt><dd>SAR {total}</dd></div>
-                  </dl>
-                  <button type="button" onClick={() => setStep("details")} className="group mt-4 inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-brass-400 text-[15px] font-extrabold text-espresso-950 shadow-brass transition-all duration-300 hover:bg-brass-300 active:scale-[0.98]">
-                    {t.cart.checkout(total)}<ArrowRight size={18} strokeWidth={2.6} className="transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+                  <button type="button" onClick={() => setStep("details")} className="group inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-brass-400 text-[15px] font-extrabold text-espresso-950 shadow-brass transition-all duration-300 hover:bg-brass-300 active:scale-[0.98]">
+                    {t.cart.checkout}<ArrowRight size={18} strokeWidth={2.6} className="transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
                   </button>
                   <button type="button" onClick={close} className="mt-1.5 h-10 w-full text-[13px] font-bold text-espresso-700/55 transition hover:text-espresso-950">{t.cart.continue}</button>
                 </div>
@@ -215,20 +193,13 @@ export default function CartDrawer() {
                     <textarea id="co-notes" value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={t.cart.notesPh} rows={2}
                       className="w-full resize-none rounded-2xl border border-espresso-900/12 bg-white px-4 py-3.5 text-sm font-semibold text-espresso-950 outline-none transition placeholder:font-medium placeholder:text-espresso-600/40 focus:border-brass-500/60 focus:shadow-[0_0_0_4px_rgba(205,168,106,0.18)]" />
                   </div>
-                  <div className="rounded-2xl border border-brass-400/30 bg-cream-100 p-4">
-                    <dl className="space-y-1.5 text-[13px] font-bold text-espresso-700/75">
-                      <div className="flex justify-between"><dt>{t.cart.summary(count)}</dt><dd className="text-espresso-950">SAR {subtotal}</dd></div>
-                      <div className="flex justify-between"><dt>{orderType === "delivery" ? t.cart.delivery : t.cart.pickup}</dt><dd className={fee === 0 ? "font-extrabold text-sage-600" : "text-espresso-950"}>{fee === 0 ? t.cart.free : `SAR ${fee}`}</dd></div>
-                      <div className="flex justify-between border-t border-dashed border-espresso-900/15 pt-2 font-display text-lg font-bold text-espresso-950"><dt>{t.cart.total}</dt><dd>SAR {total}</dd></div>
-                    </dl>
-                  </div>
                 </form>
                 <div className="flex shrink-0 gap-3 border-t border-espresso-900/10 bg-cream-50/95 px-6 py-4 backdrop-blur">
                   <button type="button" onClick={() => setStep("tray")} className="inline-flex h-14 items-center gap-2 rounded-full border border-espresso-900/15 px-5 text-sm font-extrabold text-espresso-900 transition hover:border-espresso-900/40 hover:bg-white active:scale-95">
                     <ArrowLeft size={16} strokeWidth={2.5} className="rtl:rotate-180" />{t.cart.back}
                   </button>
                   <button type="submit" form="checkout-form" className="inline-flex h-14 flex-1 items-center justify-center gap-2 rounded-full bg-espresso-900 text-[15px] font-extrabold text-brass-300 shadow-luxe transition hover:bg-espresso-700 active:scale-[0.98]">
-                    <Check size={18} strokeWidth={2.8} />{t.cart.place(total)}
+                    <Check size={18} strokeWidth={2.8} />{t.cart.place}
                   </button>
                 </div>
               </>

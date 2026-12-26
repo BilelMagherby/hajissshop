@@ -43,7 +43,7 @@ export default function MenuRow({ item, index = 0 }: { item: MenuItem; index?: n
         href={productUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`${name}, ${item.inquiry ? t.menu.priceOnRequest : `${item.price} SAR`}`}
+        aria-label={name}
         className="absolute inset-0 z-10 rounded-[1.35rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass-500/70"
       />
       {/* Floating product cutout on a soft cream tile */}
@@ -68,17 +68,6 @@ export default function MenuRow({ item, index = 0 }: { item: MenuItem; index?: n
           <h3 className="min-w-0 font-display text-[1.12rem] font-semibold leading-snug text-espresso-900 transition-colors duration-300 group-hover:text-espresso-950 sm:text-[1.28rem]">
             {name}
           </h3>
-          <span aria-hidden="true" className="mb-[5px] hidden min-w-6 flex-1 border-b-[2px] border-dotted border-espresso-700/25 sm:block" />
-          {item.inquiry ? (
-            <span className="shrink-0 whitespace-nowrap rounded-full bg-sage-100 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-sage-700 ring-1 ring-sage-400/50">
-              {t.menu.priceOnRequest}
-            </span>
-          ) : (
-            <p className="shrink-0 whitespace-nowrap font-display text-[1.18rem] font-bold leading-none text-caramel-600 sm:text-[1.32rem]">
-              <span className="mr-1 align-middle font-body text-[9px] font-extrabold uppercase tracking-[0.14em] text-espresso-600/55">SAR</span>
-              {item.price}
-            </p>
-          )}
         </div>
 
         <p

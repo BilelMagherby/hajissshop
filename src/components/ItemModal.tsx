@@ -91,21 +91,10 @@ export default function ItemModal() {
               <div className="mt-5 flex flex-wrap gap-2">
                 {typeof item.kcal === "number" && <MetaPill label={`${item.kcal} kcal`} />}
                 <MetaPill label={t.modal.fresh} />
-                {item.inquiry && <MetaPill label={t.menu.priceOnRequest} />}
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-dashed border-espresso-900/15 py-5">
-                <div>
-                  <p className="text-[10px] font-extrabold uppercase tracking-[0.3em] text-espresso-600/55">{t.modal.priceInclVat}</p>
-                  {item.inquiry ? (
-                    <p className="mt-1 font-display text-2xl font-bold text-sage-700">{t.menu.priceOnRequest}</p>
-                  ) : (
-                    <p className="mt-1 font-display text-4xl font-bold text-espresso-950">
-                      <span className="mr-1 align-middle font-body text-xs font-extrabold tracking-[0.2em] text-caramel-600">SAR</span>{item.price}
-                    </p>
-                  )}
-                </div>
-                {!item.inquiry && (
+              {!item.inquiry && (
+                <div className="mt-6 flex flex-wrap items-center justify-end gap-4 border-y border-dashed border-espresso-900/15 py-5">
                   <div className="flex items-center gap-1 rounded-full border border-espresso-900/15 bg-white p-1 shadow-sm">
                     <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label={t.cart.dec}
                       className="grid h-10 w-10 place-items-center rounded-full text-espresso-900 transition hover:bg-cream-100 active:scale-90"><Minus size={16} strokeWidth={2.7} /></button>
@@ -113,14 +102,14 @@ export default function ItemModal() {
                     <button type="button" onClick={() => setQty((q) => Math.min(99, q + 1))} aria-label={t.cart.inc}
                       className="grid h-10 w-10 place-items-center rounded-full text-espresso-900 transition hover:bg-cream-100 active:scale-90"><Plus size={16} strokeWidth={2.7} /></button>
                   </div>
-                )}
-              </div>
+                </div>
+              )}
 
               <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
                 <button type="button" onClick={addToTray}
                   className="group inline-flex h-14 flex-1 items-center justify-center gap-2.5 rounded-full bg-espresso-900 text-[15px] font-extrabold text-cream-50 shadow-luxe transition-all duration-300 hover:bg-espresso-700 active:scale-[0.98]">
                   {item.inquiry ? (<><ArrowUpRight size={18} strokeWidth={2.4} className="text-brass-300" />{t.menu.orderOnFoodics}</>)
-                    : (<><ShoppingBag size={18} strokeWidth={2.3} className="text-brass-300 transition-transform duration-300 group-hover:-rotate-12" />{t.modal.add(qty, item.price * qty)}</>)}
+                    : (<><ShoppingBag size={18} strokeWidth={2.3} className="text-brass-300 transition-transform duration-300 group-hover:-rotate-12" />{t.modal.add(qty)}</>)}
                 </button>
                 {!item.inquiry && (
                   <button type="button" onClick={addAndView}

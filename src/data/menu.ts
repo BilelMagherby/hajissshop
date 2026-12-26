@@ -108,8 +108,8 @@ export const CATEGORIES: Category[] = [
       "ar": "تشكيلات القهوة"
     },
     "tagline": {
-      "en": "Specialty lots, commercial blends, decaf, ground coffee, capsules, instant and cold-brew concentrates — pricing on request.",
-      "ar": "قهوة مختصة وبلندات تجارية ومنزوعة كافيين ومطحونة وكبسولات وسريعة التحضير ومركزات كولد برو — السعر عند الطلب."
+      "en": "Specialty lots, commercial blends, decaf, ground coffee, capsules, instant and cold-brew concentrates.",
+      "ar": "قهوة مختصة وبلندات تجارية ومنزوعة كافيين ومطحونة وكبسولات وسريعة التحضير ومركزات كولد برو."
     }
   }
 ];
