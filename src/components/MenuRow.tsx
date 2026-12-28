@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { getFoodicsProductUrl, type MenuItem } from "@/data/menu";
-import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { productVisual } from "@/data/cutouts";
 import { CategoryGlyph, TagBadge } from "./bits";
@@ -9,26 +8,11 @@ import { CategoryGlyph, TagBadge } from "./bits";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function MenuRow({ item, index = 0 }: { item: MenuItem; index?: number }) {
-  const { add, notify } = useApp();
   const { lang, t } = useI18n();
   const name = item.name[lang];
   const secondary = item.name[lang === "ar" ? "en" : "ar"];
   const visual = productVisual(item.id, item.image);
   const productUrl = getFoodicsProductUrl(item);
-
-  const openOnFoodics = () => {
-    window.open(productUrl, "_blank", "noopener,noreferrer");
-  };
-
-  const quickAdd = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (item.inquiry) {
-      openOnFoodics();
-      return;
-    }
-    add(item.id, 1);
-    notify(t.row.added(name));
-  };
 
   return (
     <motion.article
@@ -90,14 +74,15 @@ export default function MenuRow({ item, index = 0 }: { item: MenuItem; index?: n
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={quickAdd}
-            aria-label={item.inquiry ? t.menu.orderOnFoodics : t.row.add(name)}
+          <a
+            href={productUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${name} — ${t.menu.orderOnFoodics}`}
             className="relative z-20 grid h-9 w-9 shrink-0 place-items-center rounded-full border border-espresso-900/15 bg-cream-50 text-espresso-900 transition-all duration-300 hover:border-espresso-900 hover:bg-espresso-900 hover:text-brass-300 hover:shadow-[0_10px_22px_-8px_rgba(20,18,7,0.8)] active:scale-90"
           >
             {item.inquiry ? <ArrowUpRight size={16} strokeWidth={2.6} /> : <Plus size={16} strokeWidth={2.6} />}
-          </button>
+          </a>
         </div>
       </div>
 
